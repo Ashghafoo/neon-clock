@@ -1,0 +1,7 @@
+{
+  "appId": "app.neon.clock",
+  "appName": "neon Clock",
+  "webDir": "www",
+  "backgroundColor": "#000000",
+  "android": { "adjustMarginsForEdgeToEdge": "auto" }
+}
