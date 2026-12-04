@@ -69,7 +69,7 @@ svg{display:block}
 .preset .go{width:96px;height:100%;display:grid;place-items:center}
 .preset.add{justify-content:center;font-size:17px;font-weight:500}
 .dots{position:absolute;left:0;right:0;top:755px;display:flex;justify-content:center;gap:6px}.dots i{width:5px;height:5px;border-radius:9px;background:var(--dim);opacity:.35}.dots i.on{opacity:1;width:14px}
-.list{position:absolute;left:0;right:0;top:154px;bottom:120px;overflow:auto;padding:0 23px 100px;scrollbar-width:none;display:flex;flex-direction:column;gap:13px}
+.list{position:absolute;inset:0;overflow:auto;padding:154px 23px 220px;scrollbar-width:none;display:flex;flex-direction:column;gap:13px}
 .card{flex:none;position:relative;height:96px;border-radius:24px;--g:var(--card);color:var(--card-fg);display:flex;align-items:center}
 .card .open{flex:1;min-width:0;height:100%;text-align:left;padding:0 0 0 28px;display:flex;align-items:center;gap:6px}
 .card .t{font-family:var(--num);font-size:44px;line-height:1;white-space:nowrap}.card .t small{font-size:17px;margin-left:3px}
@@ -82,6 +82,9 @@ svg{display:block}
 .sw{flex:none;width:65px;height:28px;border-radius:99px;background:rgba(128,140,142,.45);position:relative;margin-right:21px;transition:background .25s}
 .sw::after{content:"";position:absolute;top:2px;left:2px;width:36px;height:24px;border-radius:99px;background:#fff;transition:transform .3s cubic-bezier(.3,1.4,.5,1);box-shadow:0 1px 4px #0004}
 .sw[aria-checked=true]{background:var(--accent)}.sw[aria-checked=true]::after{transform:translateX(25px)}
+.haze{position:absolute;left:0;right:0;z-index:1;pointer-events:none;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);background:linear-gradient(var(--dir),color-mix(in srgb,var(--bg) 82%,transparent),color-mix(in srgb,var(--bg) 45%,transparent) 60%,transparent);mask-image:linear-gradient(var(--dir),#000 55%,transparent);-webkit-mask-image:linear-gradient(var(--dir),#000 55%,transparent)}
+.haze.t{top:0;height:158px;--dir:to bottom}.haze.b{bottom:0;height:168px;--dir:to top}
+.head{z-index:2}
 .fab{position:absolute;right:26px;bottom:117px;width:67px;height:67px;border-radius:50%;display:grid;place-items:center;z-index:2}
 .empty{text-align:center;color:var(--dim);padding:80px 20px;line-height:1.6}
 .wc{height:92px;--g:var(--soft)}.wc .open{justify-content:space-between;padding:0 24px}
@@ -93,9 +96,9 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .nav{position:absolute;left:50%;bottom:36px;width:278px;height:68px;margin-left:-139px;border-radius:99px;display:flex;z-index:20;--g:var(--glass);backdrop-filter:blur(14px) saturate(170%);-webkit-backdrop-filter:blur(14px) saturate(170%);box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.14),inset 0 -12px 24px rgba(120,200,205,.07);touch-action:none}
 .nav button{position:relative;width:69px;height:66px;display:grid;place-items:center;z-index:1;border-radius:99px}
 .nav button svg{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}.nav [aria-current=page] svg{transform:scale(1.08)}
-.blob{position:absolute;top:0;left:0;width:69px;height:66px;border-radius:99px;border:1px solid var(--edge);background:radial-gradient(circle at 30% 18%,rgba(255,255,255,.14),transparent 45%),linear-gradient(120deg,rgba(255,255,255,.04),rgba(0,15,17,.34));box-shadow:inset 0 0 14px rgba(140,220,225,.08);transition:transform .48s cubic-bezier(.32,1.35,.5,1),scale .24s}
+.blob{position:absolute;top:0;left:0;width:69px;height:66px;border-radius:99px;border:1px solid var(--edge);background:radial-gradient(circle at 30% 18%,rgba(255,255,255,.14),transparent 45%),linear-gradient(120deg,rgba(255,255,255,.04),rgba(0,15,17,.34));box-shadow:inset 0 0 14px rgba(140,220,225,.08);transition:translate .42s cubic-bezier(.3,1.12,.4,1),scale .22s ease-out}
 #app[data-mode=light] .blob{background:linear-gradient(120deg,rgba(255,255,255,.75),rgba(255,255,255,.25))}
-.blob.moving{scale:1.18 .88}
+.blob.moving{scale:1.08 .94}
 .scrim{position:absolute;inset:0;z-index:10;background:rgba(0,0,0,.5);animation:fade .25s}
 @keyframes fade{from{opacity:0}}@keyframes up{from{transform:translateY(40px);opacity:0}}@keyframes pop{from{transform:scale(.6);opacity:0}}
 .sheet{position:absolute;left:10px;right:10px;bottom:116px;max-height:calc(100% - 170px);z-index:11;border-radius:30px;--g:var(--sheet);display:flex;flex-direction:column;animation:up .34s cubic-bezier(.2,.9,.2,1)}
@@ -121,6 +124,12 @@ select{max-width:190px}
 .ring-screen button{width:200px;height:56px;border-radius:99px;--g:var(--soft);font-weight:600;font-size:19px}
 .toast{position:absolute;left:23px;right:23px;top:10px;z-index:30;border-radius:22px;--g:var(--sheet);padding:12px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:14px;animation:fade .25s}.toast button{color:var(--accent);font-weight:600}
 @media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+#app.native .top{top:10px}#app.native .head{top:10px}
+#app.native .list{padding-top:84px}#app.native .haze.t{height:92px}#app.native .menu{top:72px}
+#app.native .laps{top:27%}
+#app.native .ringbox{top:112px}
+#app.native .tbtns{top:auto;bottom:252px}#app.native .presets{top:auto;bottom:138px}#app.native .dots{top:auto;bottom:118px}
+#app.native .toast{top:auto;bottom:116px;right:104px}
 </style>
 <div id="app" data-mode="dark" data-accent="teal"></div>
 <script>
@@ -183,6 +192,7 @@ app.innerHTML=`<svg width="0" height="0" style="position:absolute"><linearGradie
 <div id="layer"></div><div id="toasts"></div><div id="ringer"></div>`;
 const main=$('#main'),layer=$('#layer'),nav=$('.nav'),blob=$('.blob');
 
+if(NATIVE)app.classList.add('native');
 function fit(){const full=!!NATIVE||innerWidth<=500;app.classList.toggle('full',full);
   if(full){const z=Math.min(1,innerHeight/860,innerWidth/390);app.style.width=Math.min(innerWidth/z,NATIVE?560:1e5)+'px';app.style.height=innerHeight/z+'px';app.style.zoom=z;}
   else{app.style.width=app.style.height='';app.style.zoom=Math.min(1,(innerHeight-24)/892);}}
@@ -198,7 +208,7 @@ new MutationObserver(theme).observe(document.documentElement,{attributes:true,at
 function go(v,focusless){
   const from=VIEWS.findIndex(x=>x[0]===S.view),to=VIEWS.findIndex(x=>x[0]===v);
   S.view=v;save();close();
-  const i=to;blob.style.transform=`translateX(${i*69}px)`;
+  const i=to;blob.style.translate=`${i*69}px 0`;
   if(from!==to){blob.classList.add('moving');setTimeout(()=>blob.classList.remove('moving'),220)}
   nav.querySelectorAll('button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   render(from===to?0:(to>from?26:-26));
@@ -207,7 +217,7 @@ nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.da
 let drag=null;
 nav.addEventListener('pointerdown',e=>{drag={x:e.clientX,moved:false}});
 addEventListener('pointermove',e=>{if(!drag)return;if(Math.abs(e.clientX-drag.x)>8)drag.moved=true;if(!drag.moved)return;
-  const r=nav.getBoundingClientRect(),p=Math.max(0,Math.min(3,(e.clientX-r.left)/r.width*4-.5));drag.i=Math.round(p);blob.style.transform=`translateX(${p*69}px)`;blob.classList.add('moving')});
+  const r=nav.getBoundingClientRect(),p=Math.max(0,Math.min(3,(e.clientX-r.left)/r.width*4-.5));drag.i=Math.round(p);blob.style.translate=`${p*69}px 0`;blob.classList.add('moving')});
 const endDrag=()=>{if(drag&&drag.moved){blob.classList.remove('moving');go(VIEWS[drag.i??0][0])}drag=null};
 addEventListener('pointerup',endDrag);addEventListener('pointercancel',endDrag);
 
@@ -273,7 +283,7 @@ function vAlarm(v){
   v.innerHTML=`<div class="head"><b>Alarm</b><span id="sub">${alarmSub()}</span></div><div class="list">${S.alarms.map(a=>{
     const d=new Date(a.on?(a.snooze||a.next):nextAt(a)),x=hm(...a.time.split(':').map(Number));
     const info=[a.label,repeatText(a.days)].filter(Boolean).join(' · ');
-    return`<div class="swipe" data-id="${a.id}"><button class="trash" tabindex="-1">Delete</button><div class="card glass${a.on?'':' off'}"><button class="open" data-edit="${a.id}" aria-label="Edit alarm ${tstr(a.time)} ${esc(a.label)}"><span class="t">${x.t}${x.ap?`<small>${x.ap}</small>`:''}</span><span class="meta"><b>${DN[d.getDay()]}.${d.getDate()}.${d.getFullYear()}</b><em>${esc(info)}</em></span></button>${tog(a.on,`data-tog="${a.id}"`,'Alarm '+tstr(a.time))}</div></div>`}).join('')||'<div class="empty">No alarms yet.<br>Tap + to add one.</div>'}</div><button class="fab glass" aria-label="Add alarm">${ic('plus',34)}</button>`;
+    return`<div class="swipe" data-id="${a.id}"><button class="trash" tabindex="-1">Delete</button><div class="card glass${a.on?'':' off'}"><button class="open" data-edit="${a.id}" aria-label="Edit alarm ${tstr(a.time)} ${esc(a.label)}"><span class="t">${x.t}${x.ap?`<small>${x.ap}</small>`:''}</span><span class="meta"><b>${DN[d.getDay()]}.${d.getDate()}.${d.getFullYear()}</b><em>${esc(info)}</em></span></button>${tog(a.on,`data-tog="${a.id}"`,'Alarm '+tstr(a.time))}</div></div>`}).join('')||'<div class="empty">No alarms yet.<br>Tap + to add one.</div>'}</div><div class="haze t"></div><div class="haze b"></div><button class="fab glass" aria-label="Add alarm">${ic('plus',34)}</button>`;
   swipeable($('.list'),el=>delAlarm(S.alarms.find(x=>x.id===el.dataset.id)));
   v.onclick=e=>{const t=e.target.closest('[data-tog]'),ed=e.target.closest('[data-edit]');
     if(t){const a=S.alarms.find(x=>x.id===t.dataset.tog);a.on=!a.on;a.snooze=null;a.next=nextAt(a);save();
@@ -376,7 +386,7 @@ function localBlock(){const at=new Date(Date.now()+shift*36e5),x=hm(at.getHours(
 const shiftLabel=()=>shift?`${shift>0?'+':''}${shift}h from now`:'Plan ahead';
 function vWorld(v){
   v.innerHTML=`<div class="head"><b>World Clock</b><span>${S.cities.length} saved ${S.cities.length===1?'city':'cities'}</span></div><div class="list"><div class="local" id="local">${localBlock()}</div>
-  <div class="travel glass"><div><label for="shift" id="shl">${shiftLabel()}</label><button id="now">Now</button></div><input type="range" id="shift" min="-12" max="24" step="1" value="${shift}"></div><div id="rows" style="display:contents">${worldRows()}</div></div><button class="fab glass" aria-label="Add city">${ic('plus',34)}</button>`;
+  <div class="travel glass"><div><label for="shift" id="shl">${shiftLabel()}</label><button id="now">Now</button></div><input type="range" id="shift" min="-12" max="24" step="1" value="${shift}"></div><div id="rows" style="display:contents">${worldRows()}</div></div><div class="haze t"></div><div class="haze b"></div><button class="fab glass" aria-label="Add city">${ic('plus',34)}</button>`;
   const upd=()=>{$('#shl').textContent=shiftLabel();$('#local').innerHTML=localBlock();$('#rows').innerHTML=worldRows()};
   $('#shift').oninput=e=>{shift=+e.target.value;upd()};
   $('#now').onclick=()=>{shift=0;$('#shift').value=0;upd()};
@@ -409,7 +419,7 @@ $('#menuBtn').onclick=()=>{
   $('.scrim').onclick=close;
   $('.menu').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v)go(b.dataset.v);else({settings,ai,about})[b.dataset.m]()};
 };
-const about=()=>sheet('neon Clock',`<p style="margin:0;line-height:1.5">Interactive AuraUI prototype for neonOS 9.<br>${NATIVE?'Version 1.0.0. Alarms and timers are scheduled with Android.':'Alarms and timers ring while this page is open. Sound starts after your first tap.'}</p>`);
+const about=()=>sheet('neon Clock',`<p style="margin:0;line-height:1.5">Interactive AuraUI prototype for neonOS 9.<br>${NATIVE?'Version 1.0.1. Alarms and timers are scheduled with Android.':'Alarms and timers ring while this page is open. Sound starts after your first tap.'}</p>`);
 function settings(){
   const s=S.set;
   const T=(k,l,sub)=>`<div class="row"><span>${l}${sub?`<small>${sub}</small>`:''}</span>${tog(s[k],`data-k="${k}"`,l)}</div>`;
