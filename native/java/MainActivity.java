@@ -1,5 +1,6 @@
 package app.neon.clock;
 
+import android.content.pm.ActivityInfo;
 import android.graphics.Color;
 import android.os.Bundle;
 import androidx.core.view.ViewCompat;
@@ -12,6 +13,10 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(NeonClockPlugin.class);
         super.onCreate(savedInstanceState);
+        // Phones stay upright; tablets rotate freely.
+        if (getResources().getConfiguration().smallestScreenWidthDp < 600) {
+            setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+        }
         // Draw behind the status and navigation bars.
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         getWindow().setStatusBarColor(Color.TRANSPARENT);

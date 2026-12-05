@@ -13,6 +13,10 @@ public class AlarmReceiver extends BroadcastReceiver {
         try {
             JSONObject a = Scheduler.fired(c, intent.getStringExtra("id"));
             if (a == null) return;
+            if (a.optBoolean("quiet")) {
+                Scheduler.remind(c, a.optString("label", "Bedtime"));
+                return;
+            }
             ContextCompat.startForegroundService(c, new Intent(c, RingService.class)
                 .putExtra("id", a.getString("id"))
                 .putExtra("label", a.optString("label").isEmpty() ? "Alarm" : a.optString("label"))

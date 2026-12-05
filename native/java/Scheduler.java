@@ -150,6 +150,19 @@ final class Scheduler {
         }
     }
 
+    /** A quiet reminder, used for bedtime: a notification without the ringing screen. */
+    static void remind(Context c, String title) {
+        NotificationManager nm = c.getSystemService(NotificationManager.class);
+        nm.createNotificationChannel(new NotificationChannel("bedtime", "Bedtime reminder", NotificationManager.IMPORTANCE_DEFAULT));
+        nm.notify(4, new NotificationCompat.Builder(c, "bedtime")
+            .setSmallIcon(R.drawable.ic_stat_neon)
+            .setContentTitle(title)
+            .setContentText("Time to wind down")
+            .setAutoCancel(true)
+            .setContentIntent(open(c))
+            .build());
+    }
+
     static long nextAt(JSONObject a, long from) throws JSONException {
         String[] time = a.getString("time").split(":");
         Set<Integer> days = new HashSet<>();

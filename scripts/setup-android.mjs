@@ -62,9 +62,7 @@ if (!manifest.includes('.AlarmReceiver')) {
     `;
   manifest = manifest
     .replace('</application>', components + '</application>')
-    .replace('</manifest>', permissions + '</manifest>')
-    .replace('<activity', '<activity\n            android:screenOrientation="portrait"');
-  // The portrait attribute belongs to the first activity in the file, which is MainActivity.
+    .replace('</manifest>', permissions + '</manifest>');
   fs.writeFileSync(manifestFile, manifest);
 }
 

@@ -1,4 +1,4 @@
-# neon Clock for Android (version 1.0.3)
+# neon Clock for Android (version 1.0.4)
 
 Private app, id `app.neon.clock`. Not for the Play Store.
 
@@ -81,6 +81,6 @@ Debug builds install beside the release app. Each GitHub run signs debug builds 
 - After a restart, alarms are restored only once the phone has been unlocked.
 - Force-stopping the app in system settings cancels its alarms until you open it again.
 - A ringing alarm silences itself after 10 minutes and leaves a "Missed" notification.
-- Phones are locked to portrait. Large screens use a centred column.
+- Phones stay upright. Tablets rotate and use a side rail and two-pane layouts.
 - The ringing screen is a native dark teal screen. It does not follow the light theme or accent colour.
 - Volume is also limited by the phone's alarm volume.
