@@ -35,9 +35,9 @@ button:active{transform:scale(.95)}
 #app.full{width:100%;height:100%;border-radius:0}
 svg{display:block}
 .glass{border:1px solid transparent;background:linear-gradient(var(--g,var(--pill)),var(--g,var(--pill))) padding-box,linear-gradient(160deg,var(--edge),transparent 38%,transparent 66%,var(--edge)) border-box;box-shadow:inset 0 -10px 22px rgba(120,200,205,.05),inset 0 1px 1px rgba(255,255,255,.07)}
-.top{position:absolute;right:23px;top:65px;width:126px;height:55px;border-radius:99px;display:flex;justify-content:space-evenly;align-items:center;z-index:5}
+.top{position:absolute;right:23px;top:40px;width:126px;height:55px;border-radius:99px;display:flex;justify-content:space-evenly;align-items:center;z-index:5}
 .top button{width:52px;height:46px;display:grid;place-items:center;border-radius:99px}
-.head{position:absolute;left:26px;top:66px;right:160px;height:55px;display:flex;flex-direction:column;justify-content:center}
+.head{position:absolute;left:26px;top:41px;right:160px;height:55px;display:flex;flex-direction:column;justify-content:center}
 .head b{font-weight:600;font-size:19px}.head span{font-size:12.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .view{position:absolute;inset:0;animation:in .38s cubic-bezier(.2,.8,.2,1)}
 @keyframes in{from{opacity:.2;transform:translateX(var(--dx,0)) scale(.99)}}
@@ -69,7 +69,7 @@ svg{display:block}
 .preset .go{width:96px;height:100%;display:grid;place-items:center}
 .preset.add{justify-content:center;font-size:17px;font-weight:500}
 .dots{position:absolute;left:0;right:0;top:755px;display:flex;justify-content:center;gap:6px}.dots i{width:5px;height:5px;border-radius:9px;background:var(--dim);opacity:.35}.dots i.on{opacity:1;width:14px}
-.list{position:absolute;inset:0;overflow:auto;padding:154px 23px 220px;scrollbar-width:none;display:flex;flex-direction:column;gap:13px}
+.list{position:absolute;inset:0;overflow:auto;padding:129px 23px 232px;scrollbar-width:none;display:flex;flex-direction:column;gap:13px}
 .card{flex:none;position:relative;height:96px;border-radius:24px;--g:var(--card);color:var(--card-fg);display:flex;align-items:center}
 .card .open{flex:1;min-width:0;height:100%;text-align:left;padding:0 0 0 28px;display:flex;align-items:center;gap:6px}
 .card .t{font-family:var(--num);font-size:44px;line-height:1;white-space:nowrap}.card .t small{font-size:17px;margin-left:3px}
@@ -83,9 +83,9 @@ svg{display:block}
 .sw::after{content:"";position:absolute;top:2px;left:2px;width:36px;height:24px;border-radius:99px;background:#fff;transition:transform .3s cubic-bezier(.3,1.4,.5,1);box-shadow:0 1px 4px #0004}
 .sw[aria-checked=true]{background:var(--accent)}.sw[aria-checked=true]::after{transform:translateX(25px)}
 .haze{position:absolute;left:0;right:0;z-index:1;pointer-events:none;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);background:linear-gradient(var(--dir),color-mix(in srgb,var(--bg) 82%,transparent),color-mix(in srgb,var(--bg) 45%,transparent) 60%,transparent);mask-image:linear-gradient(var(--dir),#000 55%,transparent);-webkit-mask-image:linear-gradient(var(--dir),#000 55%,transparent)}
-.haze.t{top:0;height:158px;--dir:to bottom}.haze.b{bottom:0;height:168px;--dir:to top}
+.haze.t{top:0;height:133px;--dir:to bottom}.haze.b{bottom:0;height:180px;--dir:to top}
 .head{z-index:2}
-.fab{position:absolute;right:26px;bottom:117px;width:67px;height:67px;border-radius:50%;display:grid;place-items:center;z-index:2}
+.fab{position:absolute;right:26px;bottom:129px;width:67px;height:67px;border-radius:50%;display:grid;place-items:center;z-index:2}
 .empty{text-align:center;color:var(--dim);padding:80px 20px;line-height:1.6}
 .wc{height:92px;--g:var(--soft)}.wc .open{justify-content:space-between;padding:0 24px}
 .wc .who{display:flex;flex-direction:column;min-width:0;gap:4px}.wc .who b{font-weight:600;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wc .who span{font-size:12.5px;color:var(--dim)}
@@ -93,15 +93,15 @@ svg{display:block}
 .local{text-align:center;padding:2px 0 10px;flex:none}.local .num{font-size:62px}.local span{color:var(--dim);font-size:13px;display:block;margin-top:6px}
 .travel{flex:none;padding:12px 18px;border-radius:22px;--g:var(--soft2);font-size:13px}.travel div{display:flex;justify-content:space-between}.travel button{color:var(--accent)}
 input[type=range]{width:100%;accent-color:var(--accent)}
-.nav{position:absolute;left:50%;bottom:36px;width:278px;height:68px;margin-left:-139px;border-radius:99px;display:flex;z-index:20;--g:var(--glass);backdrop-filter:blur(14px) saturate(170%);-webkit-backdrop-filter:blur(14px) saturate(170%);box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.14),inset 0 -12px 24px rgba(120,200,205,.07);touch-action:none}
-.nav button{position:relative;width:69px;height:66px;display:grid;place-items:center;z-index:1;border-radius:99px}
+.nav{position:absolute;left:50%;bottom:36px;width:338px;height:80px;margin-left:-169px;border-radius:99px;display:flex;z-index:20;--g:var(--glass);backdrop-filter:blur(14px) saturate(170%);-webkit-backdrop-filter:blur(14px) saturate(170%);box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.14),inset 0 -12px 24px rgba(120,200,205,.07);touch-action:none}
+.nav button{position:relative;width:84px;height:78px;display:grid;place-items:center;z-index:1;border-radius:99px}
 .nav button svg{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}.nav [aria-current=page] svg{transform:scale(1.08)}
-.blob{position:absolute;top:0;left:0;width:69px;height:66px;border-radius:99px;border:1px solid var(--edge);background:radial-gradient(circle at 30% 18%,rgba(255,255,255,.14),transparent 45%),linear-gradient(120deg,rgba(255,255,255,.04),rgba(0,15,17,.34));box-shadow:inset 0 0 14px rgba(140,220,225,.08);transition:translate .42s cubic-bezier(.3,1.12,.4,1),scale .22s ease-out}
+.blob{position:absolute;top:0;left:0;width:84px;height:78px;border-radius:99px;border:1px solid var(--edge);background:radial-gradient(circle at 30% 18%,rgba(255,255,255,.14),transparent 45%),linear-gradient(120deg,rgba(255,255,255,.04),rgba(0,15,17,.34));box-shadow:inset 0 0 14px rgba(140,220,225,.08);transition:translate .42s cubic-bezier(.3,1.12,.4,1),scale .22s ease-out}
 #app[data-mode=light] .blob{background:linear-gradient(120deg,rgba(255,255,255,.75),rgba(255,255,255,.25))}
 .blob.moving{scale:1.08 .94}
 .scrim{position:absolute;inset:0;z-index:10;background:rgba(0,0,0,.5);animation:fade .25s}
 @keyframes fade{from{opacity:0}}@keyframes up{from{transform:translateY(40px);opacity:0}}@keyframes pop{from{transform:scale(.6);opacity:0}}
-.sheet{position:absolute;left:10px;right:10px;bottom:116px;max-height:calc(100% - 170px);z-index:11;border-radius:30px;--g:var(--sheet);display:flex;flex-direction:column;animation:up .34s cubic-bezier(.2,.9,.2,1)}
+.sheet{position:absolute;left:10px;right:10px;bottom:128px;max-height:calc(100% - 170px);z-index:11;border-radius:30px;--g:var(--sheet);display:flex;flex-direction:column;animation:up .34s cubic-bezier(.2,.9,.2,1)}
 .sheet header{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 8px;gap:10px}.sheet h2{margin:0;font-size:20px;font-weight:600}
 .sheet .body{overflow:auto;padding:6px 18px 20px;display:flex;flex-direction:column;gap:12px;min-height:0}
 .chip{padding:8px 14px;border-radius:99px;background:var(--soft);font-weight:500;font-size:14px}.chip.on,.chip.pri{background:var(--accent);color:#00191a}.chip.del{background:var(--danger);color:var(--danger-fg)}
@@ -114,7 +114,7 @@ input[type=text],input[type=time],select{background:var(--soft);border:1px solid
 input[type=time]{font-family:var(--num);font-size:46px;text-align:center;width:100%}
 select{max-width:190px}
 .days{display:flex;justify-content:space-between}.days button{width:40px;height:40px;border-radius:50%;background:var(--soft)}.days button.on{background:var(--accent);color:#00191a}
-.menu{position:absolute;right:23px;top:128px;width:232px;z-index:11;border-radius:28px;--g:var(--sheet);padding:8px;animation:pop .28s cubic-bezier(.3,1.4,.5,1);transform-origin:90% 0;max-height:calc(100% - 250px);overflow:auto}
+.menu{position:absolute;right:23px;top:103px;width:232px;z-index:11;border-radius:28px;--g:var(--sheet);padding:8px;animation:pop .28s cubic-bezier(.3,1.4,.5,1);transform-origin:90% 0;max-height:calc(100% - 250px);overflow:auto}
 .menu button{display:flex;align-items:center;gap:12px;width:100%;padding:9px 12px;border-radius:20px;text-align:left;font-weight:500}.menu button.on{background:var(--soft)}.menu hr{border:0;border-top:1px solid rgba(128,160,165,.2);margin:6px 10px}.menu .ico{width:28px;height:28px;display:grid;place-items:center}
 .msg{padding:10px 14px;border-radius:18px;background:var(--soft2);align-self:flex-start;max-width:90%;line-height:1.4;font-size:14.5px;white-space:pre-wrap;user-select:text}.msg.me{align-self:flex-end;background:var(--card);color:var(--card-fg)}
 .ask{display:flex;gap:8px;padding:8px 14px 14px}.ask input{flex:1}
@@ -124,12 +124,20 @@ select{max-width:190px}
 .ring-screen button{width:200px;height:56px;border-radius:99px;--g:var(--soft);font-weight:600;font-size:19px}
 .toast{position:absolute;left:23px;right:23px;top:10px;z-index:30;border-radius:22px;--g:var(--sheet);padding:12px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:14px;animation:fade .25s}.toast button{color:var(--accent);font-weight:600}
 @media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
-#app.native .top{top:10px}#app.native .head{top:10px}
-#app.native .list{padding-top:84px}#app.native .haze.t{height:92px}#app.native .menu{top:72px}
+/* Edge to edge: --sat and --sab are the status and navigation bar heights reported by Android */
+#app.native{--sat:0px;--sab:0px}
+#app.native .top,#app.native .head{top:calc(var(--sat) + 12px)}
+#app.native .list{padding-top:calc(var(--sat) + 86px);padding-bottom:calc(var(--sab) + 208px)}
+#app.native .haze.t{height:calc(var(--sat) + 90px);background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 62%,transparent),color-mix(in srgb,var(--bg) 38%,transparent) 65%,transparent);mask-image:linear-gradient(to bottom,#000 65%,transparent);-webkit-mask-image:linear-gradient(to bottom,#000 65%,transparent)}
+#app.native .haze.b{height:calc(var(--sab) + 150px)}
+#app.native .menu{top:calc(var(--sat) + 74px)}
+#app.native .nav{bottom:calc(var(--sab) + 12px)}
+#app.native .fab{bottom:calc(var(--sab) + 105px)}
+#app.native .sheet{bottom:calc(var(--sab) + 104px);max-height:calc(100% - var(--sat) - var(--sab) - 120px)}
+#app.native .toast{top:auto;bottom:calc(var(--sab) + 104px);right:104px}
 #app.native .laps{top:27%}
-#app.native .ringbox{top:112px}
-#app.native .tbtns{top:auto;bottom:252px}#app.native .presets{top:auto;bottom:138px}#app.native .dots{top:auto;bottom:118px}
-#app.native .toast{top:auto;bottom:116px;right:104px}
+#app.native .ringbox{top:calc(var(--sat) + 100px)}
+#app.native .tbtns{top:auto;bottom:calc(var(--sab) + 232px)}#app.native .presets{top:auto;bottom:calc(var(--sab) + 118px)}#app.native .dots{top:auto;bottom:calc(var(--sab) + 101px)}
 </style>
 <div id="app" data-mode="dark" data-accent="teal"></div>
 <script>
@@ -152,7 +160,7 @@ function nextAt(a,from=Date.now()){
 }
 const mkAlarm=(time,x={})=>{const a={id:uid(),time,days:[],label:'',sound:'Neon',on:true,snooze:null,...x};a.next=nextAt(a);return a};
 const fresh=()=>({view:'alarm',
- set:{follow:true,mode:'dark',accent:'teal',h24:true,snooze:9,gradual:true,sound:'Neon',tsound:'Chime',volume:70,vibrate:true,awake:true,swfmt:'cs',seconds:false,diff:true},
+ set:{follow:true,mode:'dark',accent:window.Capacitor?.isNativePlatform?.()?'system':'teal',h24:true,snooze:9,gradual:true,sound:'Neon',tsound:'Chime',volume:70,vibrate:true,awake:true,swfmt:'cs',seconds:false,diff:true},
  alarms:['11:36','13:26','07:30','07:10','16:30'].map(t=>mkAlarm(t)),
  cities:[CITIES[0],CITIES.find(c=>c.n==='New York'),CITIES.find(c=>c.n==='Tokyo')],
  sw:{run:false,start:0,acc:0,laps:[]},
@@ -165,7 +173,7 @@ let ready=!NATIVE,sent='';
 function syncNative(){if(!NATIVE||!ready)return;
   const d={alarms:S.alarms.map(({id,time,days,label,sound,on,next,snooze})=>({id,time,days,label,sound,on,next,snooze:snooze||0})),
     timer:{state:S.tm.state,end:S.tm.end,dur:S.tm.dur},prefs:{snooze:S.set.snooze,gradual:S.set.gradual,volume:S.set.volume,vibrate:S.set.vibrate,tsound:S.set.tsound,h24:S.set.h24}};
-  const j=JSON.stringify(d);if(j!==sent){sent=j;NATIVE.sync({data:j}).catch(()=>{sent='';toast('Android could not schedule your alarms. Check Clock settings.')})}
+  const j=JSON.stringify(d);if(j!==sent){sent=j;NATIVE.sync({data:j}).catch(()=>{sent='';warn('Android could not schedule your alarms. Check Clock settings.')})}
   NATIVE.keepAwake({on:S.set.awake&&S.tm.state==='run'}).catch(()=>{});}
 const save=()=>{try{localStorage.setItem('neonclock1',JSON.stringify(S))}catch(e){}syncNative()};
 
@@ -188,19 +196,35 @@ const VIEWS=[['alarm','Alarm'],['world','World Clock'],['stopwatch','Stopwatch']
 app.innerHTML=`<svg width="0" height="0" style="position:absolute"><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--ic1)"/><stop offset="1" style="stop-color:var(--ic2)"/></linearGradient></svg>
 <main id="main"></main>
 <div class="top glass"><button id="aiBtn" aria-label="Ask iris">${ic('spark',34)}</button><button id="menuBtn" aria-label="Menu" aria-haspopup="true">${ic('menu',34)}</button></div>
-<nav class="nav glass" aria-label="Clock functions"><div class="blob"></div>${VIEWS.map(([v,l])=>`<button data-v="${v}" aria-label="${l}">${ic(v)}</button>`).join('')}</nav>
+<nav class="nav glass" aria-label="Clock functions"><div class="blob"></div>${VIEWS.map(([v,l])=>`<button data-v="${v}" aria-label="${l}">${ic(v,44)}</button>`).join('')}</nav>
 <div id="layer"></div><div id="toasts"></div><div id="ringer"></div>`;
 const main=$('#main'),layer=$('#layer'),nav=$('.nav'),blob=$('.blob');
 
 if(NATIVE)app.classList.add('native');
 function fit(){const full=!!NATIVE||innerWidth<=500;app.classList.toggle('full',full);
-  if(full){const z=Math.min(1,innerHeight/860,innerWidth/390);app.style.width=Math.min(innerWidth/z,NATIVE?560:1e5)+'px';app.style.height=innerHeight/z+'px';app.style.zoom=z;}
+  if(full){const z=Math.min(1,(NATIVE?screen.height:innerHeight)/860,innerWidth/390);app.style.width=Math.min(innerWidth/z,NATIVE?560:1e5)+'px';app.style.height=innerHeight/z+'px';app.style.zoom=z;}
   else{app.style.width=app.style.height='';app.style.zoom=Math.min(1,(innerHeight-24)/892);}}
 addEventListener('resize',fit);fit();
 
 const mq=matchMedia('(prefers-color-scheme: light)');
+let palette=null;
+function paintSystem(){
+  const on=S.set.accent==='system'&&palette?.a1_300,light=app.dataset.mode==='light',c=palette||{};
+  const rgba=(h,a)=>on?`rgba(${[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))},${a})`:'';
+  const v=light?{'--bg':c.n1_50,'--fg':c.n1_900,'--dim':c.n2_600,'--card':c.a1_100,'--card-fg':c.a1_900,'--soft':c.a2_100,'--soft2':c.a2_100,'--pill':c.a1_100,'--glass':rgba(c.a1_100,.55),'--sheet':c.n1_10,'--accent':c.a1_600,'--ring':c.a1_100,'--ic1':c.a2_500,'--ic2':c.a2_700,'--ichi':c.n1_10}
+    :{'--bg':'#000000','--fg':'#ffffff','--dim':c.n2_400,'--card':c.a2_700,'--card-fg':'#ffffff','--soft':c.a2_800,'--soft2':c.n2_800,'--pill':c.a2_800,'--glass':rgba(c.a2_700,.55),'--sheet':c.n1_900,'--accent':c.a1_300,'--ring':c.a2_700,'--ic1':c.a2_300,'--ic2':c.a2_600,'--ichi':c.a1_100};
+  for(const[k,x]of Object.entries(v))on?app.style.setProperty(k,x):app.style.removeProperty(k);
+}
+async function device(){
+  try{const i=await NATIVE.insets(),z=+app.style.zoom||1;app.style.setProperty('--sat',i.top/z+'px');app.style.setProperty('--sab',i.bottom/z+'px')}catch(e){}
+  try{palette=await NATIVE.palette()}catch(e){}
+  // existing installs move to the system palette once; Teal stays selectable
+  if(!S.set.paletteSet){S.set.paletteSet=true;if(S.set.accent==='teal')S.set.accent='system';save()}
+  theme();
+}
 function theme(){const forced=document.documentElement.dataset.theme;
   app.dataset.mode=S.set.follow?(forced||(mq.matches?'light':'dark')):S.set.mode;app.dataset.accent=S.set.accent;
+  paintSystem();
   if(NATIVE){const bg=getComputedStyle(app).getPropertyValue('--bg').trim();document.body.style.background=bg;NATIVE.bars({color:bg.length===4?'#'+[...bg.slice(1)].map(c=>c+c).join(''):bg,light:app.dataset.mode==='light'}).catch(()=>{})}}
 mq.addEventListener('change',theme);
 new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
@@ -208,7 +232,7 @@ new MutationObserver(theme).observe(document.documentElement,{attributes:true,at
 function go(v,focusless){
   const from=VIEWS.findIndex(x=>x[0]===S.view),to=VIEWS.findIndex(x=>x[0]===v);
   S.view=v;save();close();
-  const i=to;blob.style.translate=`${i*69}px 0`;
+  const i=to;blob.style.translate=`${i*84}px 0`;
   if(from!==to){blob.classList.add('moving');setTimeout(()=>blob.classList.remove('moving'),220)}
   nav.querySelectorAll('button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   render(from===to?0:(to>from?26:-26));
@@ -217,7 +241,7 @@ nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.da
 let drag=null;
 nav.addEventListener('pointerdown',e=>{drag={x:e.clientX,moved:false}});
 addEventListener('pointermove',e=>{if(!drag)return;if(Math.abs(e.clientX-drag.x)>8)drag.moved=true;if(!drag.moved)return;
-  const r=nav.getBoundingClientRect(),p=Math.max(0,Math.min(3,(e.clientX-r.left)/r.width*4-.5));drag.i=Math.round(p);blob.style.translate=`${p*69}px 0`;blob.classList.add('moving')});
+  const r=nav.getBoundingClientRect(),p=Math.max(0,Math.min(3,(e.clientX-r.left)/r.width*4-.5));drag.i=Math.round(p);blob.style.translate=`${p*84}px 0`;blob.classList.add('moving')});
 const endDrag=()=>{if(drag&&drag.moved){blob.classList.remove('moving');go(VIEWS[drag.i??0][0])}drag=null};
 addEventListener('pointerup',endDrag);addEventListener('pointercancel',endDrag);
 
@@ -230,10 +254,11 @@ function sheet(title,body,extra=''){
   $('.scrim').onclick=close;$('[data-x]').onclick=close;return $('.sheet');
 }
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-function toast(text,action,fn){
+/* Confirmation banners are switched off by design. warn() is only for failures. */
+function toast(){}
+function warn(text){
   const t=document.createElement('div');t.className='toast glass';t.setAttribute('role','status');
   t.innerHTML=`<span>${esc(text)}</span>`;
-  if(action){const b=document.createElement('button');b.textContent=action;b.onclick=()=>{fn();t.remove()};t.append(b)}
   $('#toasts').replaceChildren(t);setTimeout(()=>t.remove(),5000);
 }
 const tog=(on,attr,label)=>`<button class="sw" role="switch" aria-checked="${!!on}" aria-label="${esc(label)}" ${attr}></button>`;
@@ -419,14 +444,14 @@ $('#menuBtn').onclick=()=>{
   $('.scrim').onclick=close;
   $('.menu').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v)go(b.dataset.v);else({settings,ai,about})[b.dataset.m]()};
 };
-const about=()=>sheet('neon Clock',`<p style="margin:0;line-height:1.5">Interactive AuraUI prototype for neonOS 9.<br>${NATIVE?'Version 1.0.1. Alarms and timers are scheduled with Android.':'Alarms and timers ring while this page is open. Sound starts after your first tap.'}</p>`);
+const about=()=>sheet('neon Clock',`<p style="margin:0;line-height:1.5">Interactive AuraUI prototype for neonOS 9.<br>${NATIVE?'Version 1.0.3. Alarms and timers are scheduled with Android.':'Alarms and timers ring while this page is open. Sound starts after your first tap.'}</p>`);
 function settings(){
   const s=S.set;
   const T=(k,l,sub)=>`<div class="row"><span>${l}${sub?`<small>${sub}</small>`:''}</span>${tog(s[k],`data-k="${k}"`,l)}</div>`;
   const O=(k,l,o)=>`<div class="row"><span>${l}</span><select data-s="${k}" aria-label="${l}">${o.map(([v,t])=>`<option value="${v}"${String(s[k])===String(v)?' selected':''}>${t}</option>`).join('')}</select></div>`;
   const snd=Object.keys(SOUNDS).map(n=>[n,n]);
   const old=layer.querySelector('.body')?.scrollTop||0;
-  sheet('Clock settings',`<h3>Appearance and theme</h3><div class="group">${T('follow','Follow device appearance')}${s.follow?'':O('mode','Appearance',[['dark','Dark'],['light','Light']])}${O('accent','Theme colour',[['teal','Teal (default)'],['ocean','Ocean'],['lavender','Lavender'],['mint','Mint']])}</div>
+  sheet('Clock settings',`<h3>Appearance and theme</h3><div class="group">${T('follow','Follow device appearance')}${s.follow?'':O('mode','Appearance',[['dark','Dark'],['light','Light']])}${O('accent','Theme colour',[...(NATIVE?[['system','System palette']]:[]),['teal',NATIVE?'neon Teal':'Teal (default)'],['ocean','Ocean'],['lavender','Lavender'],['mint','Mint']])}</div>
   <h3>Time</h3><div class="group">${T('h24','24-hour time')}${O('swfmt','Stopwatch shows',[['cs','min : sec : 1/100'],['hms','hours : min : sec']])}</div>
   <h3>Alarm</h3><div class="group">${O('sound','Sound for new alarms',snd)}${O('snooze','Snooze length',[[5,'5 minutes'],[9,'9 minutes'],[10,'10 minutes'],[15,'15 minutes']])}${T('gradual','Gradual volume','Starts quiet and rises')}</div>
   <h3>Sound and vibration</h3><div class="group"><div class="row"><label for="vol">Volume</label><input type="range" id="vol" min="0" max="100" value="${s.volume}" style="width:170px"></div>${T('vibrate','Vibration','On devices that support it')}</div>
@@ -483,7 +508,7 @@ function check(){
     if(a.snooze)a.snooze=null;
     if(a.days.length)a.next=nextAt(a,now);else{a.on=false;a.next=nextAt(a,now)}
     save();if(S.view==='alarm')render();
-    if(!NATIVE){if(late)toast(`Missed alarm ${tstr(a.time)} while Clock was closed`);else ring('alarm',a);}
+    if(!NATIVE){if(late)warn(`Missed alarm ${tstr(a.time)} while Clock was closed`);else ring('alarm',a);}
   }
   if(S.tm.state==='run'&&now>=S.tm.end+(NATIVE?3000:0)){const late=now-S.tm.end>60000;S.tm.state='idle';save();lock&&lock.release();if(S.view==='timer')render();if(!NATIVE){if(late)toast('Your '+dur(S.tm.dur)+' timer finished');else ring('timer')}}
 }
@@ -556,7 +581,7 @@ function ai(){
 }
 $('#aiBtn').onclick=()=>ai();
 
-async function pull(){if(!NATIVE)return;ready=false;
+async function pull(){if(!NATIVE)return;ready=false;await device();
   try{const{snoozes}=await NATIVE.pull();for(const a of S.alarms){const at=snoozes[a.id];if(at>Date.now()){a.snooze=at;a.on=true}}}catch(e){}
   ready=true;sent='';check();save();render();showPerms()}
 theme();sortAlarms();if(!NATIVE)check();go(VIEWS.some(v=>v[0]===S.view)?S.view:'alarm');wake();

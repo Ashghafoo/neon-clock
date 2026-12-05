@@ -27,6 +27,10 @@ fs.mkdirSync(java, { recursive: true });
 fs.cpSync('native/java', java, { recursive: true });
 fs.cpSync('native/res', path.join(main, 'res'), { recursive: true });
 
+// One adaptive icon for light and dark: night overrides stopped the launcher theming it in dark mode.
+for (const dir of [path.join(main, 'res'), 'native/res'])
+  for (const d of fs.readdirSync(dir)) if (d.startsWith('mipmap-night')) fs.rmSync(path.join(dir, d), { recursive: true, force: true });
+
 // Replace Capacitor's default splash image with a plain black one.
 const res = path.join(main, 'res');
 for (const d of fs.readdirSync(res)) if (d.startsWith('drawable')) fs.rmSync(path.join(res, d, 'splash.png'), { force: true });

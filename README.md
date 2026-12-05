@@ -1,4 +1,4 @@
-# neon Clock for Android (version 1.0.1)
+# neon Clock for Android (version 1.0.3)
 
 Private app, id `app.neon.clock`. Not for the Play Store.
 
@@ -53,9 +53,11 @@ Keep a second alarm until these pass:
 - Light and dark mode, large font size, back button
 
 ## App icon
-- Default and light: blue tile, silver clock.
-- Dark mode: black tile, teal clock. Some launchers keep the old icon until restarted, or do not switch at all.
-- Themed icons (colour palette): Android 13+ recolours a one-colour version from your wallpaper, so the colours are chosen by the phone.
+- One adaptive icon (blue tile, silver clock) in light and dark mode.
+- With themed icons / colour palette on, the phone tints the one-colour layer, light or dark to match the system.
+
+## Colours
+Clock settings > Theme colour: System palette (Android 12+) or neon Teal and the other fixed colours. The native ringing screen stays teal.
 
 ## Ask iris
 Simple commands (alarms, timers, city times) work offline. Open questions need your own server, because an API key must not be inside an APK. API use is billed to your Anthropic account.

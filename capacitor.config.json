@@ -3,5 +3,5 @@
   "appName": "neon Clock",
   "webDir": "www",
   "backgroundColor": "#000000",
-  "android": { "adjustMarginsForEdgeToEdge": "auto" }
+  "android": { "adjustMarginsForEdgeToEdge": "disable" }
 }

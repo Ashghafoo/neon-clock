@@ -1,8 +1,8 @@
 {
   "name": "neon-clock",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "private": true,
-  "versionCode": 2,
+  "versionCode": 4,
   "scripts": {
     "setup": "node scripts/setup-android.mjs",
     "update": "node scripts/setup-android.mjs",
