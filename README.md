@@ -1,4 +1,4 @@
-# neon Clock for Android (version 1.0.4)
+# neon Clock for Android (version 1.2.0)
 
 Private app, id `app.neon.clock`. Not for the Play Store.
 

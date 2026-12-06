@@ -66,6 +66,14 @@ if (!manifest.includes('.AlarmReceiver')) {
   fs.writeFileSync(manifestFile, manifest);
 }
 
+// Predictive back gesture: opt MainActivity in. Other activities keep their own back handling.
+manifest = read(manifestFile);
+if (!/<activity\b[^>]*android:enableOnBackInvokedCallback=/.test(manifest)) {
+  const tag = /<activity\b(?=[^>]*android:name="[^"]*MainActivity")/;
+  if (!tag.test(manifest)) throw new Error('MainActivity not found in AndroidManifest.xml');
+  fs.writeFileSync(manifestFile, manifest.replace(tag, '<activity android:enableOnBackInvokedCallback="true"'));
+}
+
 const gradleFile = 'android/app/build.gradle';
 const marker = '// --- neon Clock ---';
 const gradle = read(gradleFile).split(marker)[0].trimEnd();
@@ -95,6 +103,7 @@ android {
 }
 dependencies {
     implementation "androidx.core:core:1.13.1"
+    implementation "androidx.activity:activity:1.9.3"
 }
 `);
 

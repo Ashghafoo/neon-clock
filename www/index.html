@@ -593,7 +593,7 @@ function sleepSheet(){
     if(!S.sleep.on&&!z.on&&(z.bed!==S.sleep.bed||z.wake!==S.sleep.wake))z.on=true;
     S.sleep=z;applySleep();save();go('alarm')};
 }
-const about=()=>sheet('neon Clock',`<p style="margin:0;line-height:1.5">Interactive AuraUI prototype for neonOS 9.<br>${NATIVE?'Version 1.0.4. Alarms and timers are scheduled with Android.':'Alarms and timers ring while this page is open. Sound starts after your first tap.'}</p>`);
+const about=()=>sheet('neon Clock',`<p style="margin:0;line-height:1.5">Interactive AuraUI prototype for neonOS 9.<br>${NATIVE?'Version 1.2.0. Alarms and timers are scheduled with Android.':'Alarms and timers ring while this page is open. Sound starts after your first tap.'}</p>`);
 function page(title,body){
   close();app.dataset.over='settings';
   layer.innerHTML=`<section class="page" role="dialog" aria-label="${esc(title)}"><header><button class="chip" data-x aria-label="Back">‹ Back</button><h2>${esc(title)}</h2></header><div class="body"><div class="cols">${body}</div></div></section>`;
@@ -745,7 +745,47 @@ theme();sortAlarms();if(!NATIVE)check();go(VIEWS.some(v=>v[0]===S.view)?S.view:'
 if(NATIVE){pull().then(()=>NATIVE.request({name:'notifications'})).then(showPerms);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
   let turned;addEventListener('resize',()=>{place(VIEWS.findIndex(x=>x[0]===S.view));clearTimeout(turned);turned=setTimeout(()=>{if(!app.classList.contains('kb'))device()},250)});
-  window.Capacitor.Plugins.App?.addListener('backButton',()=>{if($('#ringer').firstChild)return;if(sel&&!layer.firstChild)editAction('done');else if(layer.firstChild)close();else window.Capacitor.Plugins.App.minimizeApp()})}
+  const goBack=()=>{if($('#ringer').firstChild)return;if(sel&&!layer.firstChild)editAction('done');else if(layer.firstChild)close();else window.Capacitor.Plugins.App.minimizeApp()};
+  window.Capacitor.Plugins.App?.addListener('backButton',goBack);
+  /* Predictive back. Android 14+ reports the swipe as it happens (start, progress, cancel, commit) and the
+     page moves with the finger; Android 13 only reports commit. goBack() is the same action as before. */
+  let pb=null;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const pbTarget=()=>{
+    if($('#ringer').firstChild)return null;
+    const sh=layer.querySelector('.sheet'),pg=layer.querySelector('.page');
+    if(sh)return{kind:'sheet',node:sh,veil:layer.querySelector('.scrim')};
+    if(pg)return{kind:'page',node:pg};
+    if(sel)return null;
+    return{kind:'app',node:app};
+  };
+  const pbFrame=(g,p)=>{
+    const n=g.node.style;
+    if(g.kind==='sheet'){n.transform=`translateY(${(p*70).toFixed(1)}px) scale(${(1-.06*p).toFixed(4)})`;n.opacity=(1-.5*p).toFixed(3);if(g.veil)g.veil.style.opacity=(1-p).toFixed(3)}
+    else if(g.kind==='page'){n.transform=`translateX(${(g.dir*p*36).toFixed(1)}px) scale(${(1-.08*p).toFixed(4)})`;n.opacity=(1-.4*p).toFixed(3);n.borderRadius=(p*28).toFixed(1)+'px'}
+    else{n.transform=`translateX(${(g.dir*p*18).toFixed(1)}px) scale(${(1-.1*p).toFixed(4)})`;n.opacity=(1-.3*p).toFixed(3)}
+  };
+  const pbClear=g=>{for(const [el,props] of [[g.node,['transition','transform','opacity','borderRadius']],[g.veil,['transition','opacity']]])if(el)for(const k of props)el.style[k]=''};
+  const pbEase=g=>{const t='transform .18s ease-out,opacity .18s ease-out,border-radius .18s ease-out';g.node.style.transition=t;if(g.veil)g.veil.style.transition='opacity .18s ease-out'};
+  window.neonBackStart=edge=>{
+    if(pb)pbClear(pb);
+    pb=reduced.matches?null:pbTarget();
+    if(!pb)return;
+    pb.dir=edge===1?-1:1;
+    pb.node.style.transition='none';if(pb.veil)pb.veil.style.transition='none';
+  };
+  window.neonBackProgress=p=>{if(pb)pbFrame(pb,Math.max(0,Math.min(1,p)))};
+  window.neonBackCancel=()=>{
+    const g=pb;pb=null;if(!g)return;
+    pbEase(g);pbFrame(g,0);setTimeout(()=>pbClear(g),220);
+  };
+  window.neonBackCommit=()=>{
+    const g=pb;pb=null;
+    if(!g){goBack();return}
+    pbEase(g);pbFrame(g,1);if(g.kind!=='app')g.node.style.opacity='0';
+    setTimeout(()=>{goBack();if(g.kind==='app')setTimeout(()=>pbClear(g),500)},180);
+  };
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&pb){pbClear(pb);pb=null}})}
 })();
 </script>
 </body></html>
